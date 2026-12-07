@@ -1,0 +1,8 @@
+# Optional backends and speech UI; install only for the features you use.
+ollama
+langchain-google-genai
+faster-whisper
+sounddevice
+soundfile
+gTTS
+pygame

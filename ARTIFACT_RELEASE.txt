@@ -1,0 +1,56 @@
+ARTIFACT CLEARANCE AND RELEASE STATEMENT
+TRACE: Linking Robot Explanations to Execution Evidence and Human Judgments
+HRI 2027 full paper submission (anonymized for double-blind review)
+
+1. Released artifacts
+
+- Software (this repository): simulation and execution pipeline, flat-memory
+  construction, explanation generation, and the offline evaluation used for the
+  reported results (offline_evaluation/).
+- Prompts and configuration: evaluation prompts and model configuration
+  (checkpoint, sampling parameters, context and output budgets) are documented
+  in README.md and offline_evaluation/.
+- User-study dataset: distributed separately through the link given in
+  README.md, because of its size (approximately 4 GB).
+
+2. Human participant data: clearance
+
+- The study was approved by the ethics committee of the authors' institution.
+  Approval details (committee name and protocol number) are withheld for
+  anonymous review and will be provided in the camera-ready version.
+- All participants gave written informed consent before any data collection.
+  The information sheet stated that some data from the project would be stored
+  in a public repository in an anonymous format.
+- Participants were informed that they could withdraw their data until the
+  dataset was anonymized, as specified in the approved protocol.
+
+3. Human participant data: anonymization
+
+- Participants are identified only by study codes (TRACE-000 to TRACE-031).
+  No crosswalk between these codes and participant identities is included,
+  and the link between identities and research data was deleted as specified
+  in the approved protocol.
+- The dataset contains no names, e-mail addresses, contact details or
+  identification documents. Contact details collected for reimbursement were
+  stored separately from research data and are not part of the release.
+- No audio recordings are released. Participants' spoken questions appear only
+  as text transcripts.
+- Images and videos in the dataset are renderings of the simulated robot and
+  environment. They contain no images of participants.
+- Free-text questionnaire comments are released as written by participants,
+  after review for personal identifiers.
+
+4. Software and third-party components
+
+- The released code was written by the authors and contains no proprietary
+  third-party code.
+- External components are obtained from their original sources at run time
+  and remain under their own licenses: the AI2-THOR simulator, the Qwen3-8B
+  language model, and the sentence-transformers all-MiniLM-L6-v2 model.
+- The repository license is given in the LICENSE file.
+
+5. Intended use
+
+The artifacts support reproduction and inspection of the analyses reported in
+the paper. The dataset must not be used to attempt re-identification of
+participants.

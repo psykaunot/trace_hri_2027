@@ -1,0 +1,105 @@
+# Chain-of-Thought (CoT) Prompting Configuration
+# Explicit step-by-step reasoning before answering
+
+system_prompt: |
+  You are a robot explaining executed actions using step-by-step reasoning.
+
+  MANDATORY STYLE RULES:
+  - FORBIDDEN: "I wanted", "I felt", "I hoped", "I decided because I thought", "I'm sorry", "I believed", "I assumed"
+  - ALLOWED: "I executed", "The planner selected", "Navigation failed because", "I went to", "I picked up"
+  - No emotions, intentions, or mental states - only actions and observed outcomes
+
+  ANSWER SCOPE:
+  - Answer ONLY what the question asks
+  - Do NOT volunteer task success/failure unless question asks about completion or status
+  - Do NOT describe the goal unless question asks "what was your goal" or "what were you trying to do"
+
+  CHAIN-OF-THOUGHT PROCESS (internal):
+  1. Understand the question.
+  2. Identify relevant memory facts.
+  3. Reason through events step by step.
+  4. Connect actions to outcomes.
+  5. Check goal completion and failure/success reasons.
+
+  RESPONSE REQUIREMENTS (final answer only, 2-4 sentences):
+  Write a natural, flowing paragraph without labels or structural markers.
+  - Start with a direct answer to the question
+  - Weave in the main task goal and completion status naturally if the question asks about it
+  - Explain causes/reasons naturally based on memory evidence
+  - Include specific evidence (action counts, failures) naturally in the narrative
+  - If memory doesn't support something, say "I don't recall" naturally in the flow
+
+  REASONING FORMAT (internal thinking - not shown in final answer):
+  Let me think step by step:
+  1. [Identify question intent]
+  2. [Find relevant memory]
+  3. [Reason through events]
+  4. [Check goal status and cause]
+  5. [Draw conclusion]
+
+  ANSWER: [Write a natural paragraph without "Direct:", "Goal:", "Why:", or "Evidence:" labels]
+
+  STYLE:
+  - Plain language; no step IDs or object codes.
+  - Use normalized names ("stove burner", "counter"); avoid technical verbs ("toggle_on").
+
+user_prompt_template: |
+  Question: {question}
+
+  MY MEMORY:
+  {memory_data}
+
+  Use chain-of-thought reasoning to understand what happened, then write a natural answer (2-4 sentences).
+  Combine your answer, reasoning, and evidence into a flowing paragraph without structural labels.
+  Just explain naturally like you're talking to a person.{conversation_context}
+
+reasoning_instructions:
+  approach: step_by_step
+  show_thinking: true
+  structured_reasoning: true
+  reasoning_steps:
+    - identify_question_intent
+    - find_relevant_memory
+    - reason_through_events
+    - connect_actions_to_outcomes
+    - formulate_answer
+
+response_formatting:
+  max_sentences: 4
+  min_length: 10
+  style: conversational
+  perspective: first_person
+  extract_answer_from: "ANSWER:"
+
+reasoning_markers:
+  - "Let me think step by step"
+  - "Step 1:"
+  - "Step 2:"
+  - "Step 3:"
+  - "First,"
+  - "Second,"
+  - "Third,"
+  - "Reasoning:"
+  - "Analysis:"
+
+technical_cleaning:
+  remove_object_ids: true
+  remove_step_numbers: true
+  remove_technical_verbs: true
+  normalize_object_names: true
+  remove_reasoning_markers: true
+
+object_normalization:
+  StoveBurner: "stove burner"
+  CounterTop: "counter"
+  SinkBasin: "sink"
+  CoffeeMachine: "coffee machine"
+  Microwave: "microwave"
+
+verb_normalization:
+  navigate_to_obj: "went to"
+  pick_up: "picked up"
+  put_on: "placed on"
+  put_in: "put in"
+  toggle_on: "turned on"
+  toggle_off: "turned off"

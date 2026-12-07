@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+experiment_outputs/
+data/
+logs/
+*.log
+*.pkl
+*.pt
+*.pth
+.cache/
+.DS_Store
+.idea/
+.vscode/
+
+# Identity crosswalks must stay outside the review artifact.
+*participant*id*mapping*.xlsx
+*crosswalk*
+private*/

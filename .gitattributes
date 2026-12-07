@@ -1,0 +1,2 @@
+user_study_data/runs/**/*.png filter=lfs diff=lfs merge=lfs -text
+user_study_data/runs/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
