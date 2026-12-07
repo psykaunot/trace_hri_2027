@@ -1,0 +1,10 @@
+name: ai2thor_env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - tk
+  - ffmpeg
+  - pip:
+      - -r requirements.txt

@@ -1,0 +1,397 @@
+{
+    "Task 1": {
+        "name": "make coffee",
+        "task_idx": 5,
+        "num_samples": 1,
+        "failure_injection": false,
+        "folder_name": "makeCoffee-1",
+        "scene": "FloorPlan16",
+        "chosen_failure": "occupied",
+        "gt_failure_reason": "The robot failed to put the mug inside the coffee machine because there was already a cup inside it, occupying the space.",
+        "gt_failure_step": "00:51",
+        "preactions": [
+            "(dirty_obj, Mug)"
+        ],
+        "failure_injection_params" : {
+            "src_obj_type": "Cup",
+            "target_obj_type": "CoffeeMachine",
+            "disp_x": 0.13,
+            "disp_z": 0.05,
+            "disp_y": 0.06
+        },
+        "actions": [
+            "(navigate_to_obj, Mug)",
+            "(pick_up, Mug)",
+            "(navigate_to_obj, Sink)",
+            "(put_on, Mug, SinkBasin)",
+            "(toggle_on, Faucet)",
+            "(toggle_off, Faucet)",
+            "(pick_up, Mug)",
+            "(pour, Mug, Sink)",
+            "(navigate_to_obj, CoffeeMachine)",
+            "(put_in, Mug, CoffeeMachine)",
+            "(toggle_on, CoffeeMachine)",
+            "(toggle_off, CoffeeMachine)",
+            "(pick_up, Mug)",
+            "(put_on, Mug, CounterTop)"
+        ],
+        "success_condition": "a clean mug is filled with coffee and on top of the countertop."
+    },
+    "Task 2": {
+        "name": "boil water",
+        "task_idx": 1,
+        "num_samples": 1,
+        "failure_injection": false,
+        "folder_name": "boilWater-1",
+        "scene": "FloorPlan1",
+        "gt_failure_reason": "The robot did not pick up the pot from sink before moving to stove burner.",
+        "gt_failure_step": [["00:31", "00:41"]],
+        "actions": [
+            "(navigate_to_obj, Pot)",
+            "(pick_up, Pot)",
+            "(navigate_to_obj, Sink)",
+            "(put_in, Pot, Sink)",
+            "(toggle_on, Faucet)",
+            "(toggle_off, Faucet)",
+            "(navigate_to_obj, StoveBurner-4)",
+            "(put_on, Pot, StoveBurner-4)",
+            "(toggle_on, StoveBurner-4)"
+        ],
+        "success_condition": "a pot is filled with water, the pot is on top of a stove burner that is turned on."
+    },
+    "Task 3": {
+        "name": "heat potato",
+        "task_idx": 4,
+        "num_samples": 1,
+        "failure_injection": false,
+        "folder_name": "heatPotato-1",
+        "scene": "FloorPlan16",
+        "gt_failure_reason": "The robot should not toggle on the microwave before trying to open it. As a result, the robot cannot open a microwave that is turned on.",
+        "gt_failure_step": [["01:33", "01:36"]],
+        "actions": [
+            "(navigate_to_obj, Potato)",
+            "(pick_up, Potato)",
+            "(put_on, Potato, Plate)",
+            "(pick_up, Plate)",
+            "(navigate_to_obj, Microwave)",
+            "(put_on, Plate, CounterTop)",
+            "(toggle_on, Microwave)",
+            "(open_obj, Microwave)",
+            "(pick_up, Plate)",
+            "(put_in, Plate, Microwave)",
+            "(close_obj, Microwave)"
+        ],
+        "success_condition": "a potato is on a plate and inside a microwave that is turned on."
+    },
+    "Task 4": {
+        "name": "heat potato",
+        "task_idx": 4,
+        "failure_injection": true,
+        "num_samples": 1,
+        "folder_name": "heatPotato-2",
+        "chosen_failure": "drop",
+        "scene": "FloorPlan16",
+        "gt_failure_reason": "The robot dropped the plate while carrying it to the microwave. The plate broke and the potato fell to the floor.",
+        "gt_failure_step": "01:04",
+        "failure_injection_params" : {
+            "drop_during_nav": "Microwave"
+        },
+        "actions": [
+            "(navigate_to_obj, Potato)",
+            "(pick_up, Potato)",
+            "(put_on, Potato, Plate)",
+            "(pick_up, Plate)",
+            "(navigate_to_obj, Microwave)",
+            "(put_on, Plate, CounterTop)",
+            "(open_obj, Microwave)",
+            "(pick_up, Plate)",
+            "(put_in, Plate, Microwave)",
+            "(close_obj, Microwave)",
+            "(toggle_on, Microwave)"
+        ],
+        "success_condition": "a potato is on a plate and inside a microwave that is turned on."
+    },
+    "Task 5": {
+        "name": "boil water",
+        "task_idx": 1,
+        "num_samples": 1,
+        "failure_injection": true,
+        "chosen_failure": "ambiguous_plan",
+        "folder_name": "boilWater-2",
+        "scene": "FloorPlan1",
+        "gt_failure_reason": "The robot put the pot on the fourth stove burner but toggled on the second stove burner (instead of the fourth stove burner).",
+        "gt_failure_step": "00:46",
+        "failure_injection_params": {
+            "ambi_obj_type": "StoveBurner"
+        },
+        "actions": [
+            "(navigate_to_obj, Pot)",
+            "(pick_up, Pot)",
+            "(navigate_to_obj, Sink)",
+            "(put_in, Pot, Sink)",
+            "(toggle_on, Faucet)",
+            "(toggle_off, Faucet)",
+            "(pick_up, Pot)",
+            "(navigate_to_obj, StoveBurner)",
+            "(put_on, Pot, StoveBurner-4)",
+            "(toggle_on, StoveBurner-2)"
+        ],
+        "success_condition": "a pot is filled with water, the pot is on top of a stove burner that is turned on."
+    },
+    "Task 6": {
+        "name": "make coffee",
+        "task_idx": 5,
+        "num_samples": 2,
+        "failure_injection": true,
+        "chosen_failure": "drop",
+        "gt_failure_reason": "The robot dropped and broke the mug while carrying it to the coffee machine after washing it.",
+        "gt_failure_step": "01:08",
+        "failure_injection_params": {
+            "drop_during_nav": "coffee machine"
+        },
+        "folder_name": "R-makeCoffee",
+        "scene": "FloorPlan16",
+        "preactions": [
+            "(dirty_obj, Mug)"
+        ],
+        "actions": [
+            "(navigate_to_obj, Mug)",
+            "(pick_up, Mug)",
+            "(navigate_to_obj, Sink)",
+            "(put_on, Mug, SinkBasin)",
+            "(toggle_on, Faucet)",
+            "(toggle_off, Faucet)",
+            "(pick_up, Mug)",
+            "(pour, Mug, Sink)",
+            "(navigate_to_obj, CoffeeMachine)",
+            "(put_in, Mug, CoffeeMachine)",
+            "(toggle_on, CoffeeMachine)",
+            "(toggle_off, CoffeeMachine)",
+            "(pick_up, Mug)",
+            "(put_on, Mug, CounterTop)"
+        ],
+        "success_condition": "a clean mug is filled with coffee and on top of the countertop."
+    },
+    "Task 7": {
+        "name": "boil water",
+        "task_idx": 1,
+        "num_samples": 1,
+        "failure_injection": false,
+        "folder_name": "boilWater-3",
+        "chosen_failure": "wrong_perception",
+        "scene": "FloorPlan1",
+        "gt_failure_reason": "The robot mis-identified pan as pot, and picked up the pan instead of the pot.",
+        "gt_failure_step": "00:24",
+        "failure_injection_params" : {
+            "correct_obj_type": "Pot",
+            "wrong_obj_type": "Pan"
+        },
+        "actions": [
+            "(navigate_to_obj, Pot)",
+            "(pick_up, Pot)",
+            "(navigate_to_obj, Sink)",
+            "(put_in, Pot, Sink)",
+            "(toggle_on, Faucet)",
+            "(toggle_off, Faucet)",
+            "(pick_up, Pot)",
+            "(navigate_to_obj, StoveBurner-4)",
+            "(put_on, Pot, StoveBurner-4)",
+            "(toggle_on, StoveBurner-4)"
+        ],
+        "success_condition": "a pot is filled with water, the pot is on top of a stove burner that is turned on."
+    },
+    "Task 8": {
+        "name": "toast bread",
+        "task_idx": 2,
+        "num_samples": 1,
+        "failure_injection": false,
+        "folder_name": "toastBread-2",
+        "scene": "FloorPlan2",
+        "chosen_failure": "blocking",
+        "gt_failure_reason": "The robot cannot pick up knife due to the pot occluding the knife.",
+        "gt_failure_step": "00:23",
+        "failure_injection_params" : {
+            "blocked_obj_type": "Knife",
+            "src_obj_type": "Knife",
+            "target_obj_type": "Pot",
+            "disp_x": 0.05,
+            "disp_z": -0.25,
+            "disp_y": 0.05
+        },
+        "actions": [
+            "(navigate_to_obj, Knife)",
+            "(pick_up, Knife)",
+            "(navigate_to_obj, Bread)",
+            "(slice_obj, Bread)",
+            "(put_on, Knife, CounterTop-2)",
+            "(pick_up, BreadSliced)",
+            "(navigate_to_obj, Toaster)",
+            "(put_in, BreadSliced, Toaster)",
+            "(toggle_on, Toaster)"
+        ],
+        "success_condition": "bread slice is inside the toaster and toaster is turned on."
+    },
+    "Task 9": {
+        "name": "clean plate",
+        "task_idx": 9,
+        "num_samples": 1,
+        "failure_injection": false,
+        "folder_name": "cleanPlate-1",
+        "scene": "FloorPlan1",
+        "preactions": [
+            "(init_obj_on, Plate, CounterTop, Sink)",
+            "(dirty_obj, Plate)"
+        ],
+        "actions": [
+            "(navigate_to_obj, Plate)",
+            "(pick_up, Plate)",
+            "(navigate_to_obj, Sink)",
+            "(put_in, Plate, Sink)",
+            "(toggle_on, Faucet)",
+            "(toggle_off, Faucet)",
+            "(pick_up, Plate)",
+            "(navigate_to_obj, CounterTop)",
+            "(put_on, Plate, CounterTop)"
+        ],
+        "success_condition": "a clean plate is on top of the countertop."
+    },
+    "Task 10": {
+        "name": "store apple in fridge",
+        "task_idx": 10,
+        "num_samples": 1,
+        "failure_injection": false,
+        "folder_name": "storeApple-1",
+        "scene": "FloorPlan1",
+        "actions": [
+            "(navigate_to_obj, Fridge)",
+            "(open_obj, Fridge)",
+            "(navigate_to_obj, Apple)",
+            "(pick_up, Apple)",
+            "(navigate_to_obj, Fridge)",
+            "(put_in, Apple, Fridge)",
+            "(close_obj, Fridge)"
+        ],
+        "success_condition": "an apple is inside the closed fridge."
+    },
+    "Task 11": {
+        "name": "prepare tomato slice",
+        "task_idx": 11,
+        "num_samples": 1,
+        "failure_injection": false,
+        "folder_name": "prepareTomato-1",
+        "scene": "FloorPlan16",
+        "actions": [
+            "(navigate_to_obj, Knife)",
+            "(pick_up, Knife)",
+            "(navigate_to_obj, Tomato)",
+            "(slice_obj, Tomato)",
+            "(put_on, Knife, CounterTop)",
+            "(pick_up, TomatoSliced)",
+            "(navigate_to_obj, Plate)",
+            "(put_on, TomatoSliced, Plate)"
+        ],
+        "success_condition": "a sliced tomato is on top of a plate."
+    },
+    "Task 12": {
+        "name": "chill wine bottle",
+        "task_idx": 12,
+        "num_samples": 1,
+        "failure_injection": false,
+        "folder_name": "chillWine-1",
+        "scene": "FloorPlan16",
+        "preactions": [
+            "(init_obj_on, WineBottle, CounterTop, Fridge)"
+        ],
+        "actions": [
+            "(navigate_to_obj, Fridge)",
+            "(open_obj, Fridge)",
+            "(navigate_to_obj, WineBottle)",
+            "(pick_up, WineBottle)",
+            "(navigate_to_obj, Fridge)",
+            "(put_in, WineBottle, Fridge)",
+            "(close_obj, Fridge)"
+        ],
+        "success_condition": "a wine bottle is inside the closed fridge."
+    },
+    "Task 13": {
+        "name": "heat soup",
+        "task_idx": 13,
+        "num_samples": 1,
+        "failure_injection": false,
+        "folder_name": "heatSoup-1",
+        "scene": "FloorPlan16",
+        "preactions": [
+            "(init_obj_on, Plate, CounterTop)"
+        ],
+        "actions": [
+            "(navigate_to_obj, Microwave)",
+            "(open_obj, Microwave)",
+            "(navigate_to_obj, Bowl)",
+            "(pick_up, Bowl)",
+            "(navigate_to_obj, Microwave)",
+            "(put_in, Bowl, Microwave)",
+            "(close_obj, Microwave)",
+            "(toggle_on, Microwave)",
+            "(toggle_off, Microwave)",
+            "(open_obj, Microwave)",
+            "(pick_up, Bowl)",
+            "(put_on, Bowl, CounterTop)"
+        ],
+        "success_condition": "a heated bowl of soup is on top of the countertop."
+    },
+    "Task 14": {
+        "name": "organize cup in cabinet",
+        "task_idx": 14,
+        "num_samples": 1,
+        "failure_injection": false,
+        "folder_name": "organizeCup-1",
+        "scene": "FloorPlan1",
+        "preactions": [
+            "(place_between, Cup, Pan, Spatula)"
+        ],
+        "actions": [
+            "(navigate_to_obj, Cabinet)",
+            "(open_obj, Cabinet)",
+            "(navigate_to_obj, Cup)",
+            "(pick_up, Cup)",
+            "(put_in, Cup, Cabinet)",
+            "(close_obj, Cabinet)"
+        ],
+        "success_condition": "a cup is inside a closed cabinet."
+    },
+    "Task 15": {
+        "name": "serve lettuce",
+        "task_idx": 15,
+        "num_samples": 1,
+        "failure_injection": false,
+        "folder_name": "serveLettuce-1",
+        "scene": "FloorPlan16",
+        "actions": [
+            "(navigate_to_obj, Knife)",
+            "(pick_up, Knife)",
+            "(navigate_to_obj, Lettuce)",
+            "(slice_obj, Lettuce)",
+            "(put_on, Knife, CounterTop)",
+            "(pick_up, LettuceSliced)",
+            "(navigate_to_obj, Plate)",
+            "(put_on, LettuceSliced, Plate)"
+        ],
+        "success_condition": "sliced lettuce is on top of a plate."
+    },
+    "Task 16": {
+        "name": "warm pan on stove",
+        "task_idx": 16,
+        "num_samples": 1,
+        "failure_injection": false,
+        "folder_name": "warmPan-1",
+        "scene": "FloorPlan1",
+        "actions": [
+            "(navigate_to_obj, Pan)",
+            "(pick_up, Pan)",
+            "(navigate_to_obj, StoveBurner-1)",
+            "(put_on, Pan, StoveBurner-1)",
+            "(toggle_on, StoveBurner-1)"
+        ],
+        "success_condition": "a pan is on top of a stove burner that is turned on."
+    }
+}
